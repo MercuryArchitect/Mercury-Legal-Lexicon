@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master Mercury Legal Lexicon · 124 entries</title>
+<style>
+:root {
+  --bg: #0b0b0e;
+  --panel: #14141a;
+  --panel-hover: #1c1c25;
+  --border: #2c2c38;
+  --text: #ececf1;
+  --muted: #9a9ab0;
+  --gold: #d4af37;
+  --green: #42c989;
+  --blue: #76adff;
+  --red: #f06470;
+  --teal: #4ecdc4;
+  --purple: #b388ff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+[data-theme="light"] {
+  --bg: #f3f3f6;
+  --panel: #ffffff;
+  --panel-hover: #f0f0f5;
+  --border: #d8d8e2;
+  --text: #1a1a20;
+  --muted: #5c5c70;
+  --gold: #8a6a10;
+  --green: #1a7a48;
+  --blue: #2a5aa0;
+  --red: #a02030;
+  --teal: #0e7a72;
+  --purple: #6a3fa8;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { opacity: .8; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ===== HEADER ===== */
+.top {
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+.top-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.mark {
+  font-family: var(--mono);
+  font-size: 28px;
+  color: var(--gold);
+  line-height: 1;
+}
+h1 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+}
+.sub {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-family: var(--mono);
+}
+
+/* ===== TOOLBAR ===== */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(0,0,0,.3);
+}
+.toolbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.search-wrap {
+  flex: 1 1 260px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 6px 0 12px;
+  min-width: 0;
+}
+.search-wrap:focus-within { border-color: var(--gold); }
+.search-icon { color: var(--muted); font-size: 14px; user-select: none; }
+#search {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font: 13px/1.5 var(--mono);
+  padding: 9px 8px;
+  min-width: 0;
+}
+#search:focus { outline: none; }
+#clearBtn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+#clearBtn:hover { background: var(--panel-hover); color: var(--text); }
+select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font: 12px/1.4 var(--mono);
+  cursor: pointer;
+  max-width: 200px;
+}
+.jump-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 8px;
+}
+.jump-wrap span { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+#jump {
+  width: 70px;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font: 12px/1.4 var(--mono);
+  padding: 9px 4px;
+}
+#jump:focus { outline: none; }
+.ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font: 12px/1.4 var(--mono);
+  white-space: nowrap;
+  transition: background .12s, color .12s, border-color .12s;
+}
+.ghost:hover { background: var(--panel-hover); color: var(--text); }
+.count {
+  font: 12px/1.4 var(--mono);
+  color: var(--muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* ===== LIST ===== */
+.list {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.entry {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color .15s;
+  scroll-margin-top: 140px;
+}
+.entry.open { border-color: var(--gold); }
+.entry.flash {
+  animation: flash 1.4s ease-out;
+}
+@keyframes flash {
+  0% { background: var(--panel-hover); border-color: var(--gold); }
+  100% { background: var(--panel); border-color: var(--border); }
+}
+.entry-head {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  width: 100%;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  transition: background .12s;
+}
+.entry-head:hover { background: var(--panel-hover); }
+.num {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--panel-hover);
+  color: var(--gold);
+  padding: 4px 8px;
+  border-radius: 5px;
+  letter-spacing: .04em;
+  min-width: 40px;
+  text-align: center;
+  transition: background .12s, color .12s;
+}
+.entry.open .num { background: var(--gold); color: #0b0b0e; }
+[data-theme="light"] .entry.open .num { color: #fff; }
+.titles { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.title { font-weight: 650; font-size: 15px; line-height: 1.35; }
+.cite {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.type {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: 3px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+  align-self: center;
+}
+.type-statute { color: var(--gold); border-color: var(--gold); }
+.type-regulation { color: var(--blue); border-color: var(--blue); }
+.type-constitutional { color: var(--red); border-color: var(--red); }
+.type-criminal { color: var(--red); border-color: var(--red); }
+.type-rule { color: var(--teal); border-color: var(--teal); }
+.type-standard, .type-framework, .type-specification { color: var(--purple); border-color: var(--purple); }
+.type-policy, .type-vetoed { color: var(--muted); }
+.chev {
+  color: var(--muted);
+  font-size: 12px;
+  transition: transform .15s, color .15s;
+  user-select: none;
+}
+.entry.open .chev { transform: rotate(90deg); color: var(--gold); }
+
+.entry-body {
+  padding: 0 16px 18px 70px;
+  border-top: 1px solid var(--border);
+  animation: fade .18s ease-out;
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.entry-body[hidden] { display: none; }
+.summary { margin: 14px 0 10px; font-size: 14px; line-height: 1.6; }
+.application {
+  margin: 10px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.application strong { color: var(--gold); font-weight: 650; }
+.source {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  word-break: break-all;
+}
+
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+.empty p { margin: 0 0 14px; }
+
+.foot {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  font: 11px/1.7 var(--mono);
+  border-top: 1px solid var(--border);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 720px) {
+  .top-inner { padding: 16px 16px; }
+  .toolbar-inner { padding: 10px 16px; gap: 8px; }
+  .list { padding: 16px 12px 48px; }
+  .entry-head { padding: 12px 12px; gap: 10px; }
+  .entry-body { padding: 0 14px 16px 14px; }
+  .type { display: none; }
+  .entry-head { grid-template-columns: auto 1fr auto; }
+  .count { flex-basis: 100%; margin-left: 0; text-align: right; }
+  .ghost { padding: 8px 10px; }
+}
+
+/* ===== PRINT ===== */
+@media print {
+  .top, .toolbar, .foot, .chev { display: none !important; }
+  body { background: #fff; color: #000; font-size: 10pt; }
+  .list { padding: 0; max-width: none; gap: 16px; }
+  .entry { border: 0; border-bottom: 1px solid #ccc; border-radius: 0; break-inside: avoid; }
+  .entry-body[hidden] { display: block !important; }
+  .entry-head { padding: 8px 0; background: #fff !important; }
+  .num { background: #eee; color: #000; }
+  .title { color: #000; }
+  .cite { color: #444; }
+  .type { color: #444; border-color: #999; }
+  .source { color: #000; }
+  a { color: #000; text-decoration: none; }
+  .entry { page-break-inside: avoid; }
+  @page { margin: 18mm; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="mark">☿</div>
+      <div>
+        <h1>Master Mercury Legal Lexicon</h1>
+        <p class="sub">124 entries · Research reference · Not legal advice</p>
+      </div>
+    </div>
+    <button id="themeBtn" class="ghost" aria-label="Toggle color theme" title="Toggle light/dark">◐</button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="search" type="search" placeholder="Search number, title, citation, keyword…  (press / to focus)" autocomplete="off" aria-label="Search lexicon">
+      <button id="clearBtn" class="ghost" hidden aria-label="Clear search">✕</button>
+    </div>
+    <select id="type" aria-label="Filter by type">
+      <option value="">All types</option>
+    </select>
+    <div class="jump-wrap">
+      <span>#</span>
+      <input id="jump" type="number" min="1" max="124" placeholder="1–124" aria-label="Jump to entry number" inputmode="numeric">
+    </div>
+    <button id="expandAll" class="ghost">Expand all</button>
+    <button id="collapseAll" class="ghost">Collapse all</button>
+    <span id="count" class="count">124 entries</span>
+  </div>
+</div>
+
+<main id="list" class="list"></main>
+
+<footer class="foot">
+  ☿ MERCURY PROTOCOL · MASTER LEGAL LEXICON · 124 ENTRIES<br>
+  Research aid, not legal advice. Verify current primary sources before reliance.
+</footer>
+
+<script>
+"use strict";
+/* ============================================================
+   DATA — [n, title, citation, type, summary, application, source]
+   ============================================================ */
+const DATA = [
+[1,"Americans with Disabilities Act","42 U.S.C. §12101 et seq.","Federal statute","Baseline federal disability civil-rights statute across five titles: employment (I), public services (II), public accommodations (III), telecommunications (IV), and miscellaneous (V).","Identify protected status, service or employment relationship, governing title, and specific barrier.","https://www.ada.gov/law-and-regs/ada/"],
+[2,"ADA Title I","42 U.S.C. §§12111–12117","Federal statute","Employment discrimination by covered employers (15+ employees). Prohibits adverse action against a qualified individual. Interactive accommodation process; undue hardship and direct threat defenses.","Preserve job description, request, employer knowledge, alternatives, denial reasons. EEOC charge generally precedes litigation (180/300 days).","https://www.eeoc.gov/"],
+[3,"ADA Title II","42 U.S.C. §12131 et seq.","Federal statute","Binds all public entities regardless of size or federal funding. No qualified individual may be excluded from, denied benefits of, or discriminated against in any public service, program, or activity.","Identify the government service and how access differed because of disability. Administrative exhaustion generally not required.","https://www.ada.gov/law-and-regs/regulations/title-ii-2010-regulations/"],
+[4,"ADA Title III","42 U.S.C. §§12181–12189","Federal statute","Applies to public accommodations, commercial facilities, and certain exams/courses. Requires reasonable modifications, auxiliary aids, and readily achievable barrier removal.","Identify the covered category, the barrier, the requested modification or aid, and any fundamental alteration or undue burden defense.","https://www.ada.gov/law-and-regs/regulations/title-iii-regulations/"],
+[5,"ADA Title IV","47 U.S.C. §225","Federal statute","Telecommunications relay services so people with hearing, speech, or deaf-blind disabilities can communicate by wire or radio functionally equivalent to voice users.","FCC enforces; certified state TRS programs handle intrastate. Covers TTY relay, STS, captioned telephone, IP relay, video relay.","https://www.fcc.gov/general/telecommunications-relay-services"],
+[6,"ADA Title V","42 U.S.C. §12201 et seq.","Federal statute","Miscellaneous provisions: federal floor, sovereign immunity abrogation, retaliation/interference, attorney fees, ADR, illegal drug exclusions.","Check Title V for retaliation, fee, immunity, and preemption issues alongside the operative title.","https://uscode.house.gov/us/usc/t42/s12201/"],
+[7,"Auxiliary aids and services","42 U.S.C. §12103(1)","Federal statute (definition)","Open-ended, technology-adaptive list: interpreters, note-takers, transcription, assistive listening devices, closed captioning, readers, Braille/large print, equipment acquisition/modification.","No surcharges on disabled individuals. The aid must be appropriate to the communication context.","https://uscode.house.gov/us/usc/t42/s12103/"],
+[8,"Effective communication by public entities","28 C.F.R. §35.160","Federal regulation","Requires public entities to communicate with people with disabilities as effectively as with others. Primary consideration to the individual's requested aid.","Undue burden requires written determination under §35.164 after considering all agency resources.","https://www.ecfr.gov/current/title-28/chapter-I/part-35"],
+[9,"Retaliation or coercion by public entities","28 C.F.R. §35.134","Federal regulation","Prohibits retaliation for opposing ADA rights, making a charge, testifying, or participating. Bars coercion, intimidation, threats, interference.","Underlying discrimination need not succeed if the opposition was in good faith and the adverse action would dissuade a reasonable person.","https://www.ecfr.gov/current/title-28/chapter-I/part-35"],
+[10,"Effective communication by public accommodations","28 C.F.R. §36.303","Federal regulation","Businesses must furnish appropriate auxiliary aids and services when necessary for effective communication, free of surcharge.","Business may choose the aid if it achieves effective communication. VRI technical standards apply under §36.303(f).","https://www.ecfr.gov/current/title-28/chapter-I/part-36"],
+[11,"ADA retaliation and interference","42 U.S.C. §12203","Federal statute","Two causes of action across all ADA titles: retaliation (opposition and participation clauses) and interference/coercion.","Remedies track the underlying title. Requesting an accommodation in good faith is protected activity.","https://uscode.house.gov/us/usc/t42/s12203/"],
+[12,"ADA Title III enforcement","42 U.S.C. §12188","Federal statute","Private plaintiffs may seek injunctive relief and fees but not money damages under federal Title III alone. DOJ may sue for pattern/practice or general public importance, seeking damages and civil penalties.","Pair Title III with state statutes for damages. DOJ suits can yield pain and suffering and civil penalties.","https://uscode.house.gov/us/usc/t42/s12188/"],
+[13,"Rehabilitation Act §504","29 U.S.C. §794","Federal statute","Prohibits disability discrimination in federally funded programs and federal executive agency programs. Largely mirrors ADA Title II standards.","Identify the federal funding nexus. No emotional distress damages after Cummings (2022); economic damages, injunctive relief, and fees remain.","https://www.ecfr.gov/current/title-34/part-104"],
+[14,"Rehabilitation Act §508","29 U.S.C. §794d","Federal statute","Requires federal agencies' ICT to be accessible to employees and members of the public with disabilities.","Revised 508 Standards (36 C.F.R. Part 1194) incorporate WCAG 2.0 A/AA. Exceptions for national security, incidental systems, undue burden.","https://www.access-board.gov/ict/"],
+[15,"Rehabilitation Act §509","29 U.S.C. §794e","Federal statute","Funds state Protection and Advocacy systems for individuals with disabilities outside specialized mandates.","Institutional advocacy funding, not a private technology-compliance cause of action.","https://www.acl.gov/programs/pa"],
+[16,"Civil action for deprivation of rights","42 U.S.C. §1983","Federal statute","Allows suits against persons acting under color of state law who deprive federal constitutional or statutory rights.","Identify the underlying right, state action, causation, immunity defenses, and municipal-liability theory (Monell).","https://uscode.house.gov/us/usc/t42/s1983/"],
+[17,"Civil-rights attorney fees","42 U.S.C. §1988","Federal statute","Authorizes reasonable attorney fees to prevailing parties in specified civil-rights cases. Lodestar method.","Pro se non-attorney litigants cannot recover fees. Prevailing defendants recover only if the suit was frivolous.","https://uscode.house.gov/us/usc/t42/s1988/"],
+[18,"Title VI of the Civil Rights Act","42 U.S.C. §2000d et seq.","Federal statute","Prohibits race, color, national-origin discrimination in federally funded programs. Includes LEP access.","Private right of action for intentional discrimination only after Sandoval. Agencies retain disparate-impact authority. Disability is not a protected class.","https://www.justice.gov/crt/fcs/titlevi"],
+[19,"Pennsylvania Human Relations Act","43 P.S. §§951–963","State statute","Bars discrimination in employment (4+ employees), housing, and public accommodations. Includes disability, guide/support animals, aiding and abetting liability.","Mandatory PHRC complaint within 180 days. After one year or dismissal, sue in state or federal court. Punitive damages generally barred.","https://www.pa.gov/agencies/phrc"],
+[20,"West Virginia Human Rights Act","W. Va. Code §16B-17-1 et seq.","State statute","Covers employment (12+ employees), public accommodations, and housing. Recodified in 2024 into Chapter 16B, Article 17.","365-day administrative complaint or direct circuit-court action within 2 years. Punitive damages available.","https://www.wvlegislature.gov/"],
+[21,"Unruh Civil Rights Act","Cal. Civ. Code §51 et seq.","State statute","Full and equal treatment in California business establishments. Any ADA violation is a per se Unruh violation under §51(f).","Statutory minimum $4,000 per violation, up to 3x actual damages, plus fees under §52(a). Requires California nexus.","https://leginfo.legislature.ca.gov/"],
+[22,"Fourteenth Judicial District ADA policy","Local policy (Fayette County, PA)","Local policy","Implements ADA Title II and statewide policy (204 Pa. Code §207) for Fayette County courts. ADA Coordinator, accommodation requests, grievance procedure.","Commonly 3 business days advance notice. Local process does not waive DOJ complaint or federal Title II suit.","https://www.pacourts.us/"],
+[23,"FACT accessibility and Title VI policies","Local policy (Fayette Area Coordinated Transportation)","Local policy","Governs accessible transit, paratransit, service animals, reasonable modifications, and Title VI language access.","Disability denials route under ADA/DOT procedures; race/color/national-origin under Title VI/FTA.","https://www.dot.gov/civil-rights"],
+[24,"Telecommunications Act accessibility","47 U.S.C. §255","Federal statute","Telecom equipment, customer premises equipment, and services must be accessible if readily achievable. Otherwise compatible with peripheral devices.","Private right of action barred by §255(f). FCC administrative enforcement only.","https://www.fcc.gov/accessibility"],
+[25,"Communications Act §716","47 U.S.C. §617","Federal statute","Advanced Communications Services, equipment, and software must be accessible unless not achievable.","Stricter standard than §255. Private suits barred by §617(j). FCC enforcement under §618.","https://www.fcc.gov/accessibility"],
+[26,"Twenty-First Century Communications and Video Accessibility Act","Pub. L. 111-260","Federal statute","Updates communications and video accessibility for broadband era. Title I: ACS, browsers, RTT, hearing-aid compatibility. Title II: captioning, audio description, accessible interfaces.","Amended the Communications Act, adding §§617–619. Implemented through FCC rules.","https://www.fcc.gov/accessibility/cvaa"],
+[27,"Communications accessibility enforcement","47 U.S.C. §618","Federal statute","FCC complaint, enforcement, and recordkeeping for §§255, 617, 619. 180-day resolution requirement.","Forfeiture up to $100,000 per violation or per day, capped at $1,000,000 per act, inflation-adjusted.","https://www.fcc.gov/accessibility"],
+[28,"CALEA assistance capabilities","47 U.S.C. §1002","Federal statute","Carriers must maintain lawful-intercept and call-identifying-information capabilities.","Carriers not required to decrypt customer encryption unless they provided it and hold the key. Law enforcement cannot dictate network design.","https://www.fcc.gov/calea"],
+[29,"FCC registration rules","47 C.F.R. Part 1, Subpart W (§§1.8001–1.8004)","Federal regulation","Establishes CORES and the 10-digit FCC Registration Number.","FRN is an administrative filing identifier only. It does not confer carrier status, license, or endorsement.","https://www.fcc.gov/licensing-databases/fcc-registration-system"],
+[30,"Carrier liability","47 U.S.C. §206","Federal statute","Common carriers liable for damages caused by violations of the Communications Act.","Elect FCC complaint or federal court suit under §207. §§255 and 617 carve out private suits.","https://uscode.house.gov/us/usc/t47/s206/"],
+[31,"Customer telecommunications privacy","47 U.S.C. §222","Federal statute","Carriers must protect CPNI. Use/disclosure limited to service provision, billing, fraud protection, or customer approval.","Opt-in required for third-party sharing. FCC implementation at 47 C.F.R. Part 64, Subpart U.","https://www.fcc.gov/consumers/guides/protecting-your-telephone-calling-records"],
+[32,"Privacy Act of 1974","5 U.S.C. §552a","Federal statute","Governs federal agency collection, use, and dissemination of records retrievable by personal identifier.","No disclosure without consent subject to 12 exceptions. Civil suit under §552a(g) for injunctions, amendment, or $1,000 minimum statutory damages.","https://www.justice.gov/opcl/privacy-act-1974"],
+[33,"Electronic Communications Privacy Act","18 U.S.C. §2510 et seq.","Federal statute","Title I: Wiretap Act (real-time interception). Title II: Stored Communications Act. Title III: Pen/Trap.","One-party consent unless criminal/tortious purpose. Pennsylvania and California are all-party consent. §2520 private action.","https://www.justice.gov/jm/jm-9-46000-electronic-surveillance"],
+[34,"Stored Communications Act","18 U.S.C. §2701 et seq.","Federal statute","Protects stored electronic communications held by ECS/RCS. §2701 unauthorized access. §2702 voluntary disclosure limits. §2703 government compulsion.","§2707 private action: equitable relief, actual damages, minimum $1,000 statutory damages, punitive damages, fees.","https://www.justice.gov/jm/jm-9-46000-electronic-surveillance"],
+[35,"California Consumer Privacy Act, as amended by CPRA","Cal. Civ. Code §1798.100 et seq.","State statute","Broad consumer privacy rights for California residents. Rights to know, delete, correct, opt out, limit sensitive PI, non-retaliation.","CPPA and AG enforcement. Narrow private action under §1798.150 for data breaches only.","https://cppa.ca.gov/"],
+[36,"Computer Fraud and Abuse Act","18 U.S.C. §1030","Federal statute","Prohibits unauthorized computer access, fraud, damage, trafficking in passwords, extortion.","After Van Buren, exceeds authorized access uses a gates-up-or-down test. Civil suit requires $5,000 loss in one year.","https://www.justice.gov/jm/jm-9-48000-computer-fraud"],
+[37,"False Claims Act","31 U.S.C. §§3729–3733","Federal statute","Liability for knowingly submitting false claims to the government, false records, conspiracy, reverse false claims.","Treble damages plus per-claim penalties. Escobar materiality. SuperValu subjective belief.","https://www.justice.gov/civil/false-claims-act"],
+[38,"Qui tam relator","31 U.S.C. §3730(b)","Federal statute","Private plaintiff files FCA suit in the government's name. Sealed at least 60 days. Served on DOJ.","Relator share 15–25% if DOJ intervenes, 25–30% if declines. First-to-file and public-disclosure bars. Counsel mandatory.","https://www.justice.gov/civil/false-claims-act"],
+[39,"False Claims Act retaliation protection","31 U.S.C. §3730(h)","Federal statute","Protects employees, contractors, agents from retaliation for FCA-related lawful acts.","3-year limitations. No active qui tam or seal required. Reinstatement, double back pay, interest, fees.","https://www.justice.gov/civil/false-claims-act"],
+[40,"Witness or informant retaliation","18 U.S.C. §1513","Federal criminal statute","Criminalizes retaliation against federal witnesses, victims, informants, including employment interference for truthful reporting of federal offenses.","Purely criminal. No private right of action. Referrals to federal law enforcement.","https://www.justice.gov/jm/jm-9-15000"],
+[41,"Sarbanes–Oxley whistleblower protection","18 U.S.C. §1514A","Federal statute","Protects employees of public companies and their contractors from retaliation for reporting specified fraud or securities violations.","OSHA complaint within 180 days. De novo federal court action if OSHA does not decide within 180 days. Clear-and-convincing employer defense.","https://www.osha.gov/whistleblower"],
+[42,"Federal record destruction or falsification","18 U.S.C. §1519","Federal criminal statute","Criminalizes knowingly altering, destroying, concealing, falsifying records with intent to impede a federal matter or bankruptcy.","No pending proceeding required; contemplation suffices. Yates limits tangible object to records/preservation objects. 20-year felony.","https://www.justice.gov/jm/jm-9-15000"],
+[43,"Unsworn declarations under penalty of perjury","28 U.S.C. §1746","Federal statute","Unsworn written declaration has the same force as a sworn affidavit if it contains the statutory perjury recital.","Substantially the statutory form required. False declaration exposes signer to 18 U.S.C. §1621 perjury.","https://uscode.house.gov/us/usc/t28/s1746/"],
+[44,"Pennsylvania unsworn falsification to authorities","18 Pa.C.S. §4904","State criminal statute","Criminalizes false written statements to public officials with intent to mislead. §4904(b) covers forms with the authorized warning.","Misdemeanor. Standard verification warning on PA court pleadings. Retraction defense under §4904(c)/(d).","https://www.legis.state.pa.us/"],
+[45,"Pennsylvania evidence tampering","18 Pa.C.S. §4910","State criminal statute","Criminalizes altering, destroying, concealing, removing, or fabricating evidence with intent to impair verity or availability in an official proceeding or investigation.","Misdemeanor. Separate from §4904 (false statements to officials). Civil spoliation sanctions addressed separately.","https://www.legis.state.pa.us/"],
+[46,"Electronic evidence preservation and spoliation","Fed. R. Civ. P. 37(e)","Federal rule","Governs remedies when ESI that should have been preserved is lost and cannot be restored. Tier 1: prejudice-based measures. Tier 2: intent-to-deprive sanctions.","Second Circuit (2025) clarified specific intent to deprive required for Tier 2. Document preservation trigger, steps, loss, prejudice, intent.","https://www.law.cornell.edu/rules/frcp/rule_37"],
+[47,"Litigation hold","Process","Process","Operational mechanism enforcing the duty to preserve evidence when litigation is reasonably anticipated.","Identify custodians, sources, time periods. Suspend auto-deletion. Document. A demand letter to the opposing party strengthens intent-to-deprive arguments.","https://www.law.cornell.edu/rules/frcp/rule_37"],
+[48,"Federal authentication","Fed. R. Evid. 901","Federal rule","Proponent must produce evidence sufficient to support a finding that the item is what it is claimed to be.","Rule 901(b)(9) process/system authentication critical for logs and telemetry. Low prima facie bar.","https://www.law.cornell.edu/rules/fre/rule_901"],
+[49,"Federal self-authentication","Fed. R. Evid. 902","Federal rule","Categories of evidence requiring no extrinsic witness testimony. 902(11) certified business records; 902(13) certified electronic process; 902(14) certified copies of electronic data.","Reasonable written notice and inspection rights required. Designed for SHA-256 hash verification.","https://www.law.cornell.edu/rules/fre/rule_902"],
+[50,"Pennsylvania authentication","Pa. R. Evid. 901","State rule","Mirrors FRE 901. Rule 901(b)(11) (2020) governs digital evidence and authorship linking.","Direct evidence (admission, witness) or circumstantial (content, exclusive access, corroborating conduct). Account name alone often insufficient.","https://www.pacodeandbulletin.gov/"],
+[51,"Originals, duplicates, and the best-evidence rule","Fed. R. Evid. 1001–1004","Federal rule","Defines originals and duplicates. For ESI, any accurate readable output is an original. General original requirement.","Duplicates admissible unless genuine question about authenticity. Exceptions if originals lost, unobtainable, in opposing party's control, or collateral.","https://www.law.cornell.edu/rules/fre/rule_1002"],
+[52,"Prejudgment seizure remedies","Fed. R. Civ. P. 64","Federal rule","Imports state-law attachment, garnishment, replevin, sequestration. Governed by the forum state's law.","Due-process safeguards: notice, hearing, factual affidavits, security bond. No uniform federal seizure remedy.","https://www.law.cornell.edu/rules/frcp/rule_64"],
+[53,"Declaratory Judgment Act","28 U.S.C. §§2201–2202","Federal statute","Allows federal courts to declare rights and legal relations in an actual controversy.","Procedural only; no independent jurisdiction. Discretionary under Wilton/Brillhart. Actual controversy required.","https://uscode.house.gov/us/usc/t28/s2201/"],
+[54,"Pennsylvania Uniform Unincorporated Nonprofit Association Law","15 Pa.C.S. §§9111–9136","State statute","Governs unincorporated nonprofit associations. §9112 definition; §9114 separate entity; §9115 property; §9118 standing; §9136 religious primacy.","Identify association status, member/manager liability, property, standing, religious governance.","https://www.legis.state.pa.us/"],
+[55,"Pennsylvania Business Corporation Law of 1988","15 Pa.C.S. §1101 et seq.","State statute","Governs for-profit business corporations. Incorporation, powers, shares, board governance, fiduciary duties, dissolution.","Requires state filing. §1715 constituency statute allows directors to consider non-shareholder stakeholders.","https://www.legis.state.pa.us/"],
+[56,"E-SIGN Act","15 U.S.C. §7001 et seq.","Federal statute","Electronic signatures and records cannot be denied legal effect solely because electronic.","Consumer-consent disclosures under §7001(c). §7003 exclusions: wills, family law, most UCC articles, court orders, foreclosure/eviction notices.","https://uscode.house.gov/us/usc/t15/s7001/"],
+[57,"Pennsylvania Electronic Transactions Act","73 P.S. §2260.101 et seq.","State statute","Pennsylvania UETA. Applies when parties agree to transact electronically. Legal recognition, attribution, retention, automated transactions.","Carve-outs: wills, testamentary trusts, most non-sales UCC articles.","https://www.legis.state.pa.us/"],
+[58,"Pennsylvania Uniform Commercial Code","13 Pa.C.S. §1101 et seq.","State statute","Governs commercial transactions: sales of goods (Div. 2), leases (2A), negotiable instruments (3), bank deposits (4), funds transfers (4A), letters of credit (5), documents of title (7), investment securities (8), secured transactions (9).","Identify the transaction type and applicable division. §1308 reservation of rights. Fraudulent UCC-1 liens void.","https://www.legis.state.pa.us/"],
+[59,"First Amendment","U.S. Const. amend. I","Constitutional","Protects religion, speech, press, assembly, petition. Establishment and Free Exercise Clauses.","Government action only. Strict/intermediate scrutiny by category. Unprotected categories: incitement, true threats, defamation, obscenity, fraud.","https://www.law.cornell.edu/constitution/first_amendment"],
+[60,"Pennsylvania religious freedom","Pa. Const. art. I, §3","Constitutional","Strong state conscience clause. Protects worship, prohibits compelled support, bars religious preference.","Pairs with Pennsylvania Religious Freedom Protection Act (71 P.S. §2401 et seq.). Compelling interest/least restrictive means.","https://www.legis.state.pa.us/"],
+[61,"Clergy confidentiality","42 Pa.C.S. §5943","State statute","Evidentiary privilege for confidential communications to clergy acting as spiritual advisor.","Strict construction. Religious/spiritual context required. Child-abuse reporting overlay under 23 Pa.C.S. §6311.1.","https://www.legis.state.pa.us/"],
+[62,"Authority to solemnize marriages","23 Pa.C.S. §1503","State statute","Lists officials and religious actors authorized to solemnize marriages. §1503(a)(6) ministers/priests/rabbis of regularly established churches. §1503(b) religious customs.","Online ordinations scrutinized. §1503(b) validates self-uniting Quaker marriages.","https://www.legis.state.pa.us/"],
+[63,"Federal Trade Commission Act §5","15 U.S.C. §45","Federal statute","Prohibits unfair methods of competition and unfair or deceptive acts or practices.","No private right of action. FTC enforcement. §45(n) unfairness standard. State Little FTC Acts provide private remedies.","https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act"],
+[64,"Consumer Financial Protection Act","12 U.S.C. §5481 et seq.","Federal statute","Dodd-Frank Title X. Regulates covered persons offering consumer financial products/services. UDAAP under §§5531, 5536.","Abusive prong added. CFPB and state AG enforcement. No general private right of action. §5567 whistleblower protections.","https://www.consumerfinance.gov/"],
+[65,"Fair Credit Billing Act","15 U.S.C. §1666 et seq.","Federal statute","Billing-error dispute rights for open-end consumer credit accounts. Written notice within 60 days.","Creditor must acknowledge within 30 days, resolve within two billing cycles. §1666i cardholder claims/defenses. §1640 damages.","https://www.consumerfinance.gov/rules-policy/regulations/1026/"],
+[66,"Electronic Fund Transfer Act","15 U.S.C. §1693 et seq.","Federal statute","Consumer rights for electronic fund transfers. Regulation E implementation.","§1693g liability caps by reporting speed: $0, $50, $500, unlimited. §1693f investigation deadlines. §1693m private action.","https://www.consumerfinance.gov/rules-policy/regulations/1005/"],
+[67,"Gramm–Leach–Bliley privacy provisions","15 U.S.C. §§6801–6809","Federal statute","Financial institution privacy. Financial Privacy Rule (Reg P) and Safeguards Rule.","Opt-out rights for NPI sharing with nonaffiliates. FTC 30-day breach notification for 500+ consumers. No private right of action.","https://www.ftc.gov/business-guidance/privacy-security/gramm-leach-bliley-act"],
+[68,"Fair Debt Collection Practices Act","15 U.S.C. §1692 et seq.","Federal statute","Regulates third-party debt collectors. Prohibits harassment, deception, unfair practices. Regulation F implementation.","§1692c(c) cease communication. §1692g validation notice within 5 days; 30-day dispute window. §1692k private action, 1-year limitations.","https://www.consumerfinance.gov/rules-policy/regulations/1006/"],
+[69,"Bank Secrecy Act","31 U.S.C. §5311 et seq.","Federal statute","AML and counter-terrorist financing. CTRs above $10,000. SARs for suspected violations. CDD/KYC.","Structuring prohibition under §5324. SAR confidentiality under §5318(g)(2). No private right of action.","https://www.fincen.gov/"],
+[70,"Sherman Antitrust Act","15 U.S.C. §§1–7","Federal statute","Section 1: concerted restraints of trade. Section 2: monopolization, attempted monopolization, conspiracy to monopolize.","Per se rules for horizontal price-fixing, bid-rigging, market allocation. Rule of Reason for other restraints. Private treble damages via Clayton §4.","https://www.justice.gov/atr"],
+[71,"Clayton Antitrust Act","15 U.S.C. §§12–27","Federal statute","Supplement to Sherman Act. Price discrimination (§13), exclusive dealing/tying (§14), mergers (§18/§18a HSR), interlocking directorates (§19).","§4 private treble damages subject to antitrust injury and Illinois Brick direct-purchaser limits. §16 private injunctive relief.","https://www.justice.gov/atr"],
+[72,"Tortious interference with contract","Restatement (Second) of Torts §766; state common law","Common law","Third party intentionally and improperly induces breach of a valid contract, causing pecuniary loss. §766B covers prospective relations.","Elements: valid contract, knowledge, purposeful action, absence of privilege, damage. No tortious interference with one's own contract.","https://www.law.cornell.edu/"],
+[73,"Copyright protection","17 U.S.C. §102","Federal statute","Protects original works of authorship fixed in a tangible medium. Eight categories. §102(b) idea/expression dichotomy.","Registration before suit (§411). Timely registration unlocks statutory damages and fees (§412). AI-only material lacks human authorship.","https://www.copyright.gov/"],
+[74,"DMCA anti-circumvention provisions","17 U.S.C. §1201","Federal statute","Prohibits circumventing access controls and trafficking in circumvention tools.","Statutory exemptions and triennial Librarian of Congress rules. §1203 private action. §1204 criminal penalties.","https://www.copyright.gov/1201/"],
+[75,"Lanham Act","15 U.S.C. §1051 et seq.","Federal statute","Trademarks, service marks, trade dress, unfair competition. §43(a) false designation and false advertising.","Lexmark zone-of-interests standing. §1125(c) dilution of famous marks.","https://www.uspto.gov/trademarks"],
+[76,"Trademark monetary remedies","15 U.S.C. §1117","Federal statute","Profits, damages, costs, attorney fees in exceptional cases. Counterfeiting treble damages and statutory damages.","Romag: willfulness not absolute precondition to profits. Octane Fitness for exceptional-case fees.","https://www.uspto.gov/trademarks"],
+[77,"Anticybersquatting Consumer Protection Act","15 U.S.C. §1125(d)","Federal statute","Bad-faith domain registration, trafficking, or use of marks identical or confusingly similar to distinctive marks, or dilutive of famous marks.","Nine statutory bad-faith factors. Domain transfer/cancellation, statutory damages $1,000–$100,000. In rem jurisdiction.","https://www.uspto.gov/trademarks"],
+[78,"Defend Trade Secrets Act","18 U.S.C. §1836","Federal statute","First federal private civil cause of action for trade-secret misappropriation. Harmonizes with state UTSAs.","Reasonable secrecy measures required. Independent discovery and lawful reverse engineering not misappropriation. §1836(b)(2) extraordinary seizure.","https://www.justice.gov/atr"],
+[79,"Trade-secret whistleblower immunity","18 U.S.C. §1833(b)","Federal statute","Immunity for confidential disclosures to officials or attorneys for reporting/investigating suspected violations, or under seal in litigation.","Employer notice in agreements required. Failure bars exemplary damages and fees in DTSA suit against that individual.","https://www.justice.gov/atr"],
+[80,"Administrative Procedure Act","5 U.S.C. §§551–559, 701–706","Federal statute","Governs federal agency rulemaking, adjudication, and judicial review. §706 review standards.","After Loper Bright (2024), courts exercise independent judgment on statutory interpretation. §706(1) compels delayed action. §702 no money damages.","https://www.law.cornell.edu/uscode/text/5/part-I/chapter-5"],
+[81,"Clean Water Act citizen suits","33 U.S.C. §1365","Federal statute","Private suits against violators or EPA for failure to perform nondiscretionary duties.","60-day notice. Gwaltney ongoing-violation requirement. Civil penalties to Treasury. Fees to prevailing party. No treble damages.","https://www.epa.gov/enforcement/clean-water-act-cwa"],
+[82,"Private attorney general","Concept","Concept","Statutory design incentivizing private enforcement via fee-shifting, statutory damages, bounty shares, or multipliers.","Not a source of jurisdiction or standing. Article III injury required. Agency-only enforcement cannot be bypassed.","https://www.law.cornell.edu/"],
+[83,"Treble damages","Concept","Concept","Statutory multiplier awarding three times actual damages.","Statute-specific. Mandatory under Clayton §4, FCA, RICO, EFTA bad-faith. Discretionary under UTPCPL, Lanham enhancement, Patent Act, Unruh.","https://www.law.cornell.edu/"],
+[84,"NIST AI Risk Management Framework 1.0","NIST AI 100-1","Standard","Voluntary framework: GOVERN, MAP, MEASURE, MANAGE.","Widely incorporated by reference into contracts, federal guidance, state statutes. Not a prohibition.","https://www.nist.gov/itl/ai-risk-management-framework"],
+[85,"NIST Generative AI Profile","NIST AI 600-1","Standard","Companion to AI RMF for generative AI. 12 risk categories, 200+ suggested mitigations.","Technical audit checklist for LLM vendors. Voluntary guidance.","https://www.nist.gov/itl/ai-risk-management-framework"],
+[86,"OMB Memorandum M-24-10 and replacement M-25-21","OMB M-24-10 (rescinded); M-25-21","Policy","M-24-10 governed federal agency AI governance. Rescinded April 3, 2025. Replaced by M-25-21.","M-25-21 retains CAIOs and use-case inventories. High-impact AI tier. Current audits must reference M-25-21.","https://www.whitehouse.gov/omb/"],
+[87,"Executive Order 14110","EO 14110 (revoked)","Policy","Biden AI order: DPA reporting for models above 10^26 FLOPs, NIST standards, civil-rights bias.","Revoked Jan. 20, 2025 by EO 14148. Followed by EO 14179 (Jan. 23, 2025) deregulatory pivot. No current legal force.","https://www.federalregister.gov/"],
+[88,"EU Artificial Intelligence Act","Regulation (EU) 2024/1689","Foreign regulation","Comprehensive binding AI statute with extraterritorial reach. Four risk tiers: prohibited, high-risk, GPAI, limited-risk.","Fines up to €35M or 7% turnover. Digital Omnibus deferred Annex III high-risk to Dec. 2, 2027; Annex I to Aug. 2, 2028.","https://artificialintelligenceact.eu/"],
+[89,"California SB 1047, 2024 session","Vetoed","Vetoed","Proposed frontier-AI safety framework. Pre-deployment testing, audits, kill switches.","Vetoed Sept. 29, 2024. No legal effect. Legislative history for SB 53.","https://leginfo.legislature.ca.gov/"],
+[90,"California Transparency in Frontier Artificial Intelligence Act","SB 53 (2025)","State statute","Enacted successor to SB 1047. Frontier AI Framework, transparency reports, incident reporting, whistleblower protection.","Effective Jan. 1, 2026. Compute threshold 10^26 FLOPs. Incident reporting to Cal OES. Civil penalties up to $1M per violation.","https://leginfo.legislature.ca.gov/"],
+[91,"ISO 8601","Standard","Standard","Unambiguous, machine-sortable date and time representation. UTC and explicit time-zone offsets.","Enforce UTC timestamps across systems for timeline integrity in forensic audits.","https://www.iso.org/iso-8601-date-and-time-format.html"],
+[92,"SHA-256 cryptographic hash","Standard","Standard","256-bit digest. Pre-image resistance, avalanche effect, collision resistance.","Integrity verification under FRE 902(14). Proves integrity since hashing, not authorship or truth.","https://csrc.nist.gov/"],
+[93,"OpenTelemetry traces","Standard","Standard","Vendor-neutral observability. Traces, metrics, logs. Span tree for request execution path.","System-generated records admissible under FRE 902(13). Authentication depends on instrumentation and clock sync.","https://opentelemetry.io/"],
+[94,"W3C PROV","Standard","Standard","Provenance standard: entities, activities, agents. PROV-DM, PROV-O, PROV-N, PROV-JSON.","Machine-readable lineage proving inputs, versions, prompts, actors. Pair with authentication and reliability evidence.","https://www.w3.org/TR/prov-overview/"],
+[95,"SLSA attestations","Framework","Framework","Supply-chain maturity levels L0–L3+. Signed provenance bound to artifact digest.","Verify signature, digest, build platform, isolation. Trust depends on signing key and platform.","https://slsa.dev/"],
+[96,"in-toto metadata","Specification","Specification","End-to-end supply-chain integrity. Layouts and link metadata/attestations.","Proves process integrity, not software security or correctness.","https://in-toto.io/"],
+[97,"Chain of custody","Process","Process","Documentary record of evidence collection, custody, transfer, storage, disposition.","Minor gaps affect weight, not admissibility, unless readily alterable or tampering shown. Hash-anchored logs decisive.","https://www.law.cornell.edu/rules/fre/rule_901"],
+[98,"Audit trail","Process","Process","Chronological, tamper-evident record of system and administrative events. Who/what/when/where/outcome.","Required under HIPAA, SOX, EU AI Act Art. 12, FCC §14.31. Qualifies under FRE 803(6) and 902(11)/(13).","https://www.law.cornell.edu/rules/fre/rule_803"],
+[99,"Records custodian","Role","Role","Person responsible for records with sufficient familiarity to testify or certify.","FRE 803(6) qualified witness. FRE 902(11)/(13)/(14) certification. False certification = perjury under §1746.","https://www.law.cornell.edu/rules/fre/rule_803"],
+[100,"EIN, FRN, and UNGM number","Identifiers","Identifier","EIN: 9-digit IRS tax ID. FRN: 10-digit FCC registration. UNGM: UN Global Marketplace vendor profile.","EIN ≠ tax-exempt status. FRN ≠ license. UNGM ≠ UN contract. Do not conflate.","https://www.irs.gov/"],
+[101,"Pennsylvania Unfair Trade Practices and Consumer Protection Law","73 P.S. §201-1 et seq.","State statute","Prohibits enumerated and catch-all unfair or deceptive practices.","After Gregg (2021), catch-all is strict liability. 6-year limitations. Actual damages minimum $100, discretionary treble, fees. Consumer-purpose purchases only.","https://www.attorneygeneral.gov/"],
+[102,"West Virginia Consumer Credit and Protection Act","W. Va. Code §46A-1-101 et seq.","State statute","Consumer credit, debt collection, warranties, unfair/deceptive practices. Article 2 reaches original creditors.","20-day right-to-cure notice required before Article 6 court suit. Actual damages or $200 minimum, fees.","https://www.wvlegislature.gov/"],
+[103,"Injunctions and temporary restraining orders","Fed. R. Civ. P. 65","Federal rule","TRO (14 days, ex parte only on certification) and preliminary injunction (notice, Winter four-part test).","Security bond generally required. Order must state reasons and describe restrained acts specifically.","https://www.law.cornell.edu/rules/frcp/rule_65"],
+[104,"Federal mandamus jurisdiction","28 U.S.C. §1361","Federal statute","Compels a federal officer, employee, or agency to perform a duty owed to plaintiff.","Clear and indisputable right, ministerial nondiscretionary duty, no other adequate remedy. Federal actors only.","https://uscode.house.gov/us/usc/t28/s1361/"],
+[105,"Conspiracy to interfere with civil rights","42 U.S.C. §1985","Federal statute","§1985(1) federal officers; §1985(2) federal/state court obstruction; §1985(3) equal protection conspiracies.","§1985(3) requires class-based animus. Circuits split on disability as a class. Intracorporate conspiracy doctrine.","https://uscode.house.gov/us/usc/t42/s1985/"],
+[106,"Equal rights in contracting and legal proceedings","42 U.S.C. §1981","Federal statute","Equal rights to make/enforce contracts, sue, be parties, give evidence. Applies to private and governmental actors.","Racial/ethnic discrimination only. 4-year limitations. Comcast but-for causation. No exhaustion or 15-employee minimum.","https://uscode.house.gov/us/usc/t42/s1981/"],
+[107,"Criminal conspiracy against rights","18 U.S.C. §241","Federal criminal statute","Conspiracy to injure, oppress, threaten, or intimidate concerning federally protected rights.","Purely criminal. No private right of action. Specific intent required.","https://www.justice.gov/crt"],
+[108,"Civil Rights Act of 1964, Title II","42 U.S.C. §2000a et seq.","Federal statute","Prohibits race, color, religion, national-origin discrimination in covered public accommodations.","Limited categories (lodging, restaurants, gas stations, entertainment). Injunctive relief only. 30-day state notice. Not disability.","https://www.justice.gov/crt"],
+[109,"Civil Rights Act of 1964, Title III","42 U.S.C. §2000b et seq.","Federal statute","AG enforcement for desegregation of state/local public facilities.","Attorney General enforcement only. Race, color, religion, national origin. Public facilities (not private businesses).","https://www.justice.gov/crt"],
+[110,"Fourteenth Amendment Due Process Clause","U.S. Const. amend. XIV, §1","Constitutional","Prohibits states from depriving life, liberty, or property without due process. Procedural and substantive axes.","Mathews balancing for procedural. Fundamental rights for substantive. State action required.","https://www.law.cornell.edu/constitution/fourteenth_amendment"],
+[111,"Fourteenth Amendment Equal Protection Clause","U.S. Const. amend. XIV, §1","Constitutional","Prohibits unjustified governmental classification or disparate treatment. Three tiers of scrutiny.","Disability receives rational-basis review under Cleburne. Intentional discrimination required (Washington v. Davis).","https://www.law.cornell.edu/constitution/fourteenth_amendment"],
+[112,"Fourth Amendment","U.S. Const. amend. IV","Constitutional","Protects against unreasonable searches and seizures by government actors.","Riley (cell phones) and Carpenter (CSLI) require warrants. Warrantless exceptions apply. Exclusionary rule and §1983/Bivens remedies.","https://www.law.cornell.edu/constitution/fourth_amendment"],
+[113,"Network accessibility compatibility","47 U.S.C. §251(a)(2)","Federal statute","Carriers must not install features, functions, or capabilities that fail to comply with §255 or §256 standards.","FCC enforcement only. Prevents upgrades from breaking accessibility compatibility.","https://www.fcc.gov/"],
+[114,"Communications Act general criminal penalty","47 U.S.C. §501","Federal criminal statute","Willful and knowing violations of the Communications Act for which no specific criminal penalty is provided.","Fine up to $10,000, imprisonment up to 1 year (2 years repeat). §502 covers FCC rule violations. No private right of action.","https://www.fcc.gov/"],
+[115,"Telecommunications relay-service standards","47 C.F.R. §64.604","Federal regulation","Operational, technical, and functional standards for TRS providers. CA proficiency, confidentiality, verbatim relay, no censorship.","STS specific rules: 20-minute call continuity, user profiles. 24/7 operation, 85% answered within 10 seconds, 911 priority.","https://www.fcc.gov/general/telecommunications-relay-services"],
+[116,"FCC consumer dispute assistance","47 C.F.R. §14.32","Federal regulation","Mandatory pre-complaint mediation gate before informal accessibility complaint.","30-day resolution window (extendable). Escalation to §14.34 or §14.38 after unresolved period.","https://www.fcc.gov/accessibility"],
+[117,"FCC informal accessibility complaints","47 C.F.R. §14.34","Federal regulation","Pleading and evidentiary mechanics for informal accessibility complaints after dispute assistance.","Company answer within 20 days. FCC determination within 180 days. Compliance mandates and forfeitures.","https://www.fcc.gov/accessibility"],
+[118,"FCC accessibility recordkeeping","47 C.F.R. §14.31","Federal regulation","Covered manufacturers/providers maintain consultation, feature, and compatibility records for 2 years after product ceases.","Annual officer certification by April 1 via FCC registry. Independent sanctionable violation.","https://www.fcc.gov/accessibility"],
+[119,"Discovery enforcement and sanctions","Fed. R. Civ. P. 37","Federal rule","Motion to compel, sanctions for order violation, preclusion for non-disclosure, sanctions for failure to appear.","§37(a)(5) presumptive fee-shifting. §37(b) escalating sanctions up to default. §37(c) preclusion. §37(d) immediate sanctions.","https://www.law.cornell.edu/rules/frcp/rule_37"],
+[120,"ADA Title II administrative complaints","28 C.F.R. §§35.170–35.174","Federal regulation","Filing, acceptance, investigation, findings, referral for public-entity disability discrimination.","180-day filing window (extendable). Designated agency by sector. Referral to DOJ if non-compliance. Direct federal court suit allowed without exhaustion.","https://www.ada.gov/"],
+[121,"ADA Title III DOJ investigations and enforcement","28 C.F.R. §§36.502–36.504","Federal regulation","DOJ investigations, compliance reviews, and suits for pattern/practice or general public importance.","No rigid 180-day cutoff. Injunctive relief, damages including pain and suffering, civil penalties to Treasury.","https://www.ada.gov/"],
+[122,"Pennsylvania nonprofit-association liability protection","15 Pa.C.S. §9117","State statute","Association liability shield. Debts are the association's. Members/managers not personally liable solely by status.","Does not shield own tortious conduct, fraud, statutory violations, or personally guaranteed contracts. Requires valid association formation.","https://www.legis.state.pa.us/"],
+[123,"Federal charitable tax-exemption category","26 U.S.C. §501(c)(3)","Tax provision","Exempt purpose organizations. No private inurement, no substantial lobbying, no political campaign intervention.","Form 1023/1023-EZ determination generally required. Churches and small organizations exempt from filing Form 1023. Tax exemption ≠ liability shield.","https://www.irs.gov/charities-non-profits"],
+[124,"Inventor's oath or declaration","35 U.S.C. §115","Federal statute","Each named inventor declares application was made/authorized and declarant believes they are an original inventor.","Substitute statement under §115(d) if inventor unavailable. §115(i) acknowledges 18 U.S.C. §1001 penalty. Misrepresentation can render patent unenforceable.","https://www.uspto.gov/patents"]
+];
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c =>
+  ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+function typeClass(type) {
+  const t = String(type || "").toLowerCase();
+  if (t.includes("criminal")) return "type-criminal";
+  if (t.includes("constitutional")) return "type-constitutional";
+  if (t.includes("regulation")) return "type-regulation";
+  if (t.includes("rule")) return "type-rule";
+  if (t.includes("vetoed")) return "type-vetoed";
+  if (t.includes("policy")) return "type-policy";
+  if (t.includes("framework")) return "type-framework";
+  if (t.includes("specification")) return "type-specification";
+  if (t.includes("standard")) return "type-standard";
+  if (t.includes("statute")) return "type-statute";
+  if (t.includes("tax")) return "type-statute";
+  if (t.includes("concept") || t.includes("process") || t.includes("role") || t.includes("identifier")) return "type-policy";
+  return "";
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = {
+  query: "",
+  type: "",
+  open: new Set()
+};
+
+function filterEntries() {
+  const q = state.query.trim().toLowerCase();
+  const t = state.type;
+  const results = [];
+  for (const e of DATA) {
+    const [n, title, cite, type, summary, app] = e;
+    if (t && type !== t) continue;
+    if (!q) { results.push(e); continue; }
+    const qNum = q.replace(/^#/, "");
+    const nStr = String(n);
+    const nPad = nStr.padStart(3, "0");
+    if (qNum === nStr || qNum === nPad) { results.push(e); continue; }
+    const hay = (title + " " + cite + " " + type + " " + summary + " " + app).toLowerCase();
+    if (hay.includes(q)) results.push(e);
+  }
+  return results;
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function makeEntry(e) {
+  const [n, title, cite, type, summary, app, src] = e;
+  const isOpen = state.open.has(n);
+
+  const el = document.createElement("article");
+  el.className = "entry" + (isOpen ? " open" : "");
+  el.id = "entry-" + n;
+  el.dataset.n = String(n);
+
+  const head = document.createElement("button");
+  head.type = "button";
+  head.className = "entry-head";
+  head.setAttribute("aria-expanded", String(isOpen));
+  head.setAttribute("aria-controls", "body-" + n);
+  head.innerHTML =
+    '<span class="num">' + String(n).padStart(3, "0") + '</span>' +
+    '<span class="titles">' +
+      '<span class="title">' + esc(title) + '</span>' +
+      '<span class="cite">' + esc(cite) + '</span>' +
+    '</span>' +
+    '<span class="type ' + typeClass(type) + '">' + esc(type) + '</span>' +
+    '<span class="chev" aria-hidden="true">▸</span>';
+
+  const body = document.createElement("div");
+  body.className = "entry-body";
+  body.id = "body-" + n;
+  body.hidden = !isOpen;
+  const srcHtml = (src && src.length)
+    ? '<a class="source" href="' + esc(src[0]) + '" target="_blank" rel="noopener">' + esc(src[0]) + '</a>'
+    : '';
+  body.innerHTML =
+    '<p class="summary">' + esc(summary) + '</p>' +
+    '<p class="application"><strong>Application:</strong> ' + esc(app) + '</p>' +
+    srcHtml;
+
+  head.addEventListener("click", () => {
+    const nowOpen = head.getAttribute("aria-expanded") === "true";
+    if (nowOpen) {
+      state.open.delete(n);
+      head.setAttribute("aria-expanded", "false");
+      body.hidden = true;
+      el.classList.remove("open");
+    } else {
+      state.open.add(n);
+      head.setAttribute("aria-expanded", "true");
+      body.hidden = false;
+      el.classList.add("open");
+    }
+  });
+
+  el.appendChild(head);
+  el.appendChild(body);
+  return el;
+}
+
+function renderList() {
+  const results = filterEntries();
+  const list = $("list");
+  list.replaceChildren();
+
+  $("count").textContent = results.length === DATA.length
+    ? DATA.length + " entries"
+    : results.length + " / " + DATA.length;
+
+  if (!results.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    const p = document.createElement("p");
+    p.innerHTML = 'No entries match <strong>' + esc(state.query || state.type) + '</strong>.';
+    const btn = document.createElement("button");
+    btn.className = "ghost";
+    btn.textContent = "Clear filters";
+    btn.addEventListener("click", () => {
+      $("search").value = "";
+      $("type").value = "";
+      state.query = "";
+      state.type = "";
+      $("clearBtn").hidden = true;
+      renderList();
+      $("search").focus();
+    });
+    empty.appendChild(p);
+    empty.appendChild(btn);
+    list.appendChild(empty);
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  for (const e of results) frag.appendChild(makeEntry(e));
+  list.appendChild(frag);
+  applyHash();
+}
+
+function applyHash() {
+  const m = location.hash.match(/^#entry-(\d+)$/);
+  if (!m) return;
+  const n = parseInt(m[1], 10);
+  const el = document.getElementById("entry-" + n);
+  if (!el) return;
+  const head = el.querySelector(".entry-head");
+  const body = el.querySelector(".entry-body");
+  if (head && head.getAttribute("aria-expanded") !== "true") {
+    state.open.add(n);
+    head.setAttribute("aria-expanded", "true");
+    body.hidden = false;
+    el.classList.add("open");
+  }
+  requestAnimationFrame(() => {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.add("flash");
+    setTimeout(() => el.classList.remove("flash"), 1500);
+  });
+}
+
+function expandAllVisible() {
+  for (const e of filterEntries()) state.open.add(e[0]);
+  renderList();
+}
+
+function collapseAll() {
+  state.open.clear();
+  renderList();
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+$("search").addEventListener("input", () => {
+  state.query = $("search").value;
+  $("clearBtn").hidden = !state.query;
+  // auto-expand matches when searching
+  if (state.query.trim()) {
+    for (const e of filterEntries()) state.open.add(e[0]);
+  }
+  renderList();
+});
+
+$("search").addEventListener("keydown", ev => {
+  if (ev.key === "Escape") {
+    $("search").value = "";
+    state.query = "";
+    $("clearBtn").hidden = true;
+    renderList();
+  }
+});
+
+$("clearBtn").addEventListener("click", () => {
+  $("search").value = "";
+  state.query = "";
+  $("clearBtn").hidden = true;
+  renderList();
+  $("search").focus();
+});
+
+$("type").addEventListener("change", () => {
+  state.type = $("type").value;
+  renderList();
+});
+
+$("jump").addEventListener("keydown", ev => {
+  if (ev.key !== "Enter") return;
+  const n = parseInt($("jump").value, 10);
+  if (!Number.isFinite(n) || n < 1 || n > DATA.length) return;
+  // Clear filters if the target is hidden
+  if (!document.getElementById("entry-" + n)) {
+    $("search").value = "";
+    $("type").value = "";
+    state.query = "";
+    state.type = "";
+    $("clearBtn").hidden = true;
+    renderList();
+  }
+  location.hash = "#entry-" + n;
+  applyHash();
+  $("jump").value = "";
+});
+
+$("expandAll").addEventListener("click", expandAllVisible);
+$("collapseAll").addEventListener("click", collapseAll);
+
+window.addEventListener("hashchange", applyHash);
+
+/* Theme toggle */
+$("themeBtn").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme") || "dark";
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("mmlex-theme", next); } catch (_) {}
+});
+
+/* Keyboard: "/" focuses search */
+document.addEventListener("keydown", ev => {
+  if (ev.key !== "/") return;
+  const t = document.activeElement;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+  ev.preventDefault();
+  $("search").focus();
+  $("search").select();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function init() {
+  // Type filter options
+  const types = Array.from(new Set(DATA.map(e => e[3]))).sort();
+  for (const t of types) {
+    const opt = document.createElement("option");
+    opt.value = t;
+    opt.textContent = t;
+    $("type").appendChild(opt);
+  }
+  // Restore theme
+  try {
+    const saved = localStorage.getItem("mmlex-theme");
+    if (saved) document.documentElement.setAttribute("data-theme", saved);
+  } catch (_) {}
+  // Render
+  renderList();
+})();
+</script>
+</body>
+</html>
